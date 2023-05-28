@@ -11,6 +11,7 @@
 
 [core]
     excludesfile = ~/.gitignore-global
+    sshCommand = ssh -F ~/.ssh/default
 
 [alias]
     # remove branches whose remote tracking branch is gone
