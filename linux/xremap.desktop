@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=xremap
+Exec=/bin/sh -c 'exec /usr/bin/xremap "$HOME/.config/xremap/config.yml"'
+Type=Application
+Terminal=false
+StartupNotify=false
