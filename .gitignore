@@ -33,7 +33,12 @@ home/.ssh/*
 # Pi
 # ------------------------------------------------------
 home/.pi/*
+!home/.pi/agent/
+home/.pi/agent/*
 !home/.pi/agent/keybindings.json
 !home/.pi/agent/settings.json
+!home/.pi/agent/AGENTS.md
 !home/.pi/agent/extensions/
 !home/.pi/agent/themes/
+!home/.pi/agent/skills/
+!home/.pi/agent/prompts/
