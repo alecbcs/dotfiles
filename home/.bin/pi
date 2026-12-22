@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+podman run --rm -it \
+  --detach-keys="" \
+  --userns=keep-id:uid=1000,gid=1000 \
+  -e TERM=xterm-256color \
+  -e COLORTERM \
+  -e TERM_PROGRAM \
+  -e OPENROUTER_API_KEY="$(pass Development/openrouter-token)" \
+  -e SPACK_ROOT="${HOME}/src/spack/spack" \
+  -e PATH \
+  -v ~/.pi:/home/dev/.pi \
+  -v ~/src/spack/spack:"${HOME}/src/spack/spack" \
+  -v .:/home/dev/workspace \
+  pidev pi "$@"

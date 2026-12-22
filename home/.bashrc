@@ -88,7 +88,7 @@ export HOMEBREW_PREFIX=/opt/homebrew
 export SPACK_SKIP_MODULES=1
 export SPACK_ROOT="${HOME}/src/spack/spack"
 
-default_env="${HOME}/.spack/environments/default/.spack-env/view"
+default_env="${HOME}/.config/spack/environments/default/.spack-env/view"
 
 if [ -d "${SPACK_ROOT}" ]; then
     pathadd PYTHONPATH "${SPACK_ROOT}/lib/spack/spack/vendor"
@@ -149,7 +149,8 @@ fi
 #------------------------------------------------------------------------
 # difftastic
 #------------------------------------------------------------------------
-if type difft &>/dev/null; then
+# Only for interactive terminal output; scripts and agents get plain unified diffs
+if [ -t 1 ] && type difft &>/dev/null; then
     export GIT_EXTERNAL_DIFF="difft --display=inline"
 fi
 
@@ -171,6 +172,23 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 if type fzf &>/dev/null; then
     eval "$(fzf --bash)"
 fi
+
+#------------------------------------------------------------------------
+# rf (ripgrep->fzf->$EDITOR [QUERY])
+#------------------------------------------------------------------------
+rf() (
+  RELOAD='reload:rg --column --color=always --smart-case {q} || :'
+  OPENER='eval "$EDITOR +{2} {1}"'
+  fzf --disabled --ansi --multi \
+      --bind "start:$RELOAD" --bind "change:$RELOAD" \
+      --bind "enter:become:$OPENER" \
+      --bind "ctrl-o:execute:$OPENER" \
+      --bind 'alt-a:select-all,alt-d:deselect-all,ctrl-/:toggle-preview' \
+      --delimiter : \
+      --preview 'bat --style=full --color=never --highlight-line {2} {1}' \
+      --preview-window '~4,+{2}+4/3,<80(up)' \
+      --query "$*"
+)
 
 #------------------------------------------------------------------------
 # zoxide

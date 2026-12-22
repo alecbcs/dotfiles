@@ -1,0 +1,10 @@
+{
+  "lastChangelogVersion": "1.8.0",
+  "defaultProvider": "openrouter",
+  "defaultModel": "thinkingmachines/inkling-2-small",
+  "tuiMode": "regular",
+  "theme": "twilight",
+  "quietStartup": true,
+  "hideThinkingBlock": true,
+  "packages": []
+}

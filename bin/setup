@@ -34,6 +34,8 @@ echo "    called ~/.dotfiles-backup, where it moves the original versions"
 echo "    of your files."
 echo
 echo "    'link' is idempotent if called twice in a row."
+echo "    It also removes symlinks into the repository whose files are"
+echo "    no longer present in .dotfiles/home."
 echo
 echo "unlink"
 echo "    Unlink removes symbolic links created by this script and restores"
@@ -166,6 +168,30 @@ case $cmd in
                 fi
             fi
         done
+
+        if [ "$cmd" = "link" ]; then
+            # Remove symlinks into the repo whose files no longer exist
+            for file in $(\ls -A $link_dest); do
+                dest="$link_dest/$file"
+                [ -L "$dest" ] || continue
+                target=$(readlink "$dest")
+                case "$target" in
+                    "$rel_repo"/*) repo_file="${target#$rel_repo/}";;
+                    "$repo_home"/*) repo_file="${target#$repo_home/}";;
+                    *) continue;;
+                esac
+
+                # Skip the file if it's present as an exclude option
+                if [[ " ${exclude[*]} " =~ " ${repo_file} " ]]; then
+                    continue
+                fi
+
+                if [ ! -e "$repo_home/$repo_file" ]; then
+                    rm "$dest"
+                    echo "  removed stale link: $dest"
+                fi
+            done
+        fi
         ;;
     *)
         help

@@ -22,15 +22,17 @@
 
 (use-package eglot
   :ensure nil
-  :init
-  (setq eglot-max-file-watches 4096)
   :config
+  ;; Disable LSP file watching (avoids inotify watch limits on large repos)
+  (cl-defmethod eglot-client-capabilities :around (_server)
+    (let ((caps (cl-call-next-method)))
+      (plist-put (plist-get caps :workspace)
+                 :didChangeWatchedFiles '(:dynamicRegistration :json-false))
+      caps))
   (remove-hook 'jsonrpc-event-hook #'jsonrpc--log-event)
   (add-to-list 'eglot-server-programs
                '((python-ts-mode python-mode)
                  . ("rass" "--" "pylsp" "--" "ty" "server" "--" "ruff" "server")))
-  :hook
-  (eglot-managed-mode . eglot-ensure)
   :custom
   (eglot-code-action-indications nil)
   (eglot-events-buffer-config '(:size 0))

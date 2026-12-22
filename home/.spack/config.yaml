@@ -1,3 +1,0 @@
-config:
-  environments_root: ~/.spack/environments/
-  installer: new
