@@ -19,5 +19,6 @@
   "app.session.toggleNamedFilter": "alt+n",
   "app.models.toggleProvider": "alt+p",
   "app.editor.external": "alt+g",
-  "app.clipboard.pasteImage": "alt+shift+v"
+  "app.clipboard.pasteImage": "alt+shift+v",
+  "tui.editor.jumpForward": []
 }
