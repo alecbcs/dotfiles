@@ -64,7 +64,9 @@
 
 (use-package magit
   :ensure t
-  :defer nil)
+  :commands magit-status
+  :init (require 'git-commit)
+  :hook (git-commit-setup . (lambda () (require 'magit))))
 
 ;; ===========================================================================
 ;; Python

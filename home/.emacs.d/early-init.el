@@ -17,6 +17,7 @@
 (setq use-package-always-defer t)
 (setq use-package-compute-statistics nil)
 (setq use-package-verbose nil)
+(setq package-quickstart t)
 
 ;; ===========================================================================
 ;; UI Optimization
